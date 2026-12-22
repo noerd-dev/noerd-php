@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        # Gives the traits an analysed user (modules and tests use them, the core does not).
+        - tools/phpstan
+    databaseMigrationsPath:
+        - database/migrations
+    tmpDir: .phpstan.cache

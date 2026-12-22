@@ -1,0 +1,47 @@
+# AGENTS.md — {{package}}
+
+Contributor notes for humans and AI agents working on the {{ModuleName}} module. The rules for
+building WITH noerd (lists, forms, pages, modals, modules, tests) come from the `noerd/framework`
+Boost guideline and skills; the module-specific rules are in
+`resources/boost/guidelines/core.blade.php`. Both are rendered into the host project's agent files
+by `php artisan boost:update` (add `{{package}}` to the `packages` array in `boost.json`).
+
+## Layout
+
+- `app-configs/{{module-name}}/` — YAML templates (lists/, details/, dashboards/, custom/,
+  navigation.yml); the installed copy lives in the host's `app-configs/{{module-name}}/` — change both
+- `routes/{{module-name}}-routes.php` — one `Route::noerd('{uri}', {Class}::class)` line per resource,
+  settings, dashboard, custom page or dialog without a resource, behind `['noerd']`; the class decides its routes and its page, the
+  `apps:` of its YAML who may use it (`{{MODULE_KEY}}`)
+- `src/Resources/` — the resource classes (`{Model}Resource`); the class IS the resource, its contract is read off the table and the YAML of its screens
+- `src/Dashboards/` — `{{ModuleName}}Dashboard` (the cards of the start page; its YAML
+  `dashboards/{{module-name}}-dashboard.yml`), `src/CustomPages/` — custom pages, `src/Actions/` and
+  `src/Dialogs/` — the steps beyond create, update and delete, `src/Lookups/` — values that are only read
+- `resources/js/` — what the module adds to the frontend, registered in `noerd-module.ts`:
+  `pages/` (Inertia pages `{{module-name}}/{Name}`), `fields/` (elements `{{module-name}}::{name}`)
+- `src/Services/` (does something or keeps state, named `{Name}Service`), `src/Helpers/` (static classes only), `src/Data/`
+  (objects that carry values)
+- `src/Models/`, `src/Commands/`, `src/Providers/{{ModuleName}}ServiceProvider.php`
+- `database/migrations|factories|seeders/`, `tests/` (Pest), `resources/lang/{de,es,fr}.json`
+
+## Commands
+
+- `php artisan noerd:install-{{module-name}}` — first installation (offers the migration that assigns the app to tenants)
+- `php artisan noerd:update-{{module-name}}` — idempotent YAML update, discovered by `noerd:update-all`
+- `php artisan noerd:make-resource {Model} --app={{module-name}}` — resource, the pages of list + form,
+  their YAML and its route line for a model of this module (create the model and its migration in
+  `src/Models/` / `database/migrations/` first)
+- `php artisan noerd:make-custom-page {name} --app={{module-name}}` — a custom page: class, YAML, page, route
+
+## Working on the module
+
+- Tests: `php artisan test --compact app-modules/{{module-name}}/tests` (Pest; tests prove
+  mechanics, never the current YAML configuration)
+- Format with Pint from the host project root, naming the module path explicitly
+  (`vendor/bin/pint app-modules/{{module-name}}`) — a plain `--dirty` run skips files of a git submodule
+- A change below `resources/js/` needs `npm run build` (or a running `npm run dev`) in the host
+- Keep the module independent of other optional modules; project-specific fields go into
+  `custom_attributes`, never into module code or module YAML
+- When a feature changes: update the YAML in both places, `resources/lang/{de,es,fr}.json`, the tests and
+  `resources/boost/guidelines/core.blade.php` (including its "Reference implementations" section —
+  the module, not a host project, names the resources and pages agents should copy from)

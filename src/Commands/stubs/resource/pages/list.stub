@@ -1,0 +1,13 @@
+import NoerdList from '@noerd/react/components/list/NoerdList'
+import type { ListData } from '@noerd/react/components/list/types'
+
+export default function Page({ list }: { list: ListData }) {
+    return (
+        <NoerdList
+            list={list}
+            // footer={() => <>(a footer row below the list; ticked rows show the bulk actions instead)</>}
+        >
+            {/* (children: above the rows, inside the scrolling body) */}
+        </NoerdList>
+    )
+}

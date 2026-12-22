@@ -1,0 +1,12 @@
+import { createNoerdApp } from '@noerd/react/app'
+
+/*
+ | noerd's frontend: what every installed module adds, then the pages and
+ | themes of this project. A page here replaces a page of a package of the same
+ | name (pages/sales/OrdersList.tsx replaces sales/OrdersList).
+ */
+void createNoerdApp({
+    modules: import.meta.glob('../../../vendor/*/*/resources/js/noerd-module.ts', { eager: true }),
+    pages: import.meta.glob('./pages/**/*.tsx'),
+    themes: import.meta.glob('./fields/themes/**/*.tsx'),
+})

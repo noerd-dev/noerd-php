@@ -1,0 +1,24 @@
+title: Collections
+about: 'An entry of a setup collection of the company — e.g. a country (collection countries). Filter the list by collection; the fields of an entry are the keys of data the collection defines.'
+access: admin
+channels:
+  - screen
+  #- api
+  - mcp
+scopes:
+  - field: collection
+    optional: true
+columns:
+  - field: entry_title
+    show: false
+    recordTitle: true
+  - field: collection
+    label: Collection
+  - field: sort_order
+    label: Sort Order
+    type: number
+  - field: data
+    label: Values
+  - field: updated_at
+    label: Last Modified
+    type: datetime

@@ -1,0 +1,145 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/Helpers/LayoutFields.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Models/NoerdApp.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$collection\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Resources/Core/NoerdCollectionEntryResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Resources/Core/NoerdCollectionEntryResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sort_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Resources/Core/NoerdCollectionEntryResource.php
+
+		-
+			message: '#^Return type \(Illuminate\\Database\\Eloquent\\Builder\<Noerd\\Models\\NoerdTenant\>\) of method Noerd\\Resources\\Core\\NoerdTenantResource\:\:newQuery\(\) should be compatible with return type \(Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\) of method Noerd\\Resources\\Resource\:\:newQuery\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: src/Resources/Core/NoerdTenantResource.php
+
+		-
+			message: '#^Parameter \#2 \$user of method Noerd\\Services\\NoerdUserAccountService\:\:update\(\) expects Noerd\\Models\\NoerdUser, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Resources/Core/NoerdUserResource.php
+
+		-
+			message: '#^Return type \(Illuminate\\Database\\Eloquent\\Builder\<Noerd\\Models\\NoerdUser\>\) of method Noerd\\Resources\\Core\\NoerdUserResource\:\:newQuery\(\) should be compatible with return type \(Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\) of method Noerd\\Resources\\Resource\:\:newQuery\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: src/Resources/Core/NoerdUserResource.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Resources/Definition/ResourceDefinitionLoader.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/Resources/Definition/ResourceDefinitionLoader.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 2
+			path: src/Resources/Field.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/Resources/Field.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<int, Illuminate\\Database\\Eloquent\\Model\>\:\:getCollection\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Resources/Gateway/RecordReader.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<int, Illuminate\\Database\\Eloquent\\Model\>\:\:setCollection\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Resources/Gateway/RecordReader.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Resources/Gateway/RecordReader.php
+
+		-
+			message: '#^Method Noerd\\Resources\\Gateway\\RecordReader\:\:shaped\(\) should return Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<int, array\<string, mixed\>\> but returns Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Resources/Gateway/RecordReader.php
+
+		-
+			message: '#^Offset ''field'' on array\{field\: string, label\?\: string, type\?\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: src/Resources/Gateway/RecordReader.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<mixed\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/Resources/Gateway/RecordWriter.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<Noerd\\Data\\CustomAttributeField\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: src/Resources/Gateway/ResourceCall.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$custom_attributes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Resources/Resource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:ofTenant\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Resources/Resource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:ofTenant\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Resources/TenantRecords.php
+
+		-
+			message: '#^Instanceof between Noerd\\Data\\Positions\\PositionColumn and Noerd\\Data\\Positions\\PositionColumn will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 2
+			path: src/Services/Positions/PositionColumnResolverService.php
+
+		-
+			message: '#^Call to function is_string\(\) with class\-string\<Illuminate\\Database\\Eloquent\\Model\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Services/RelationTitleResolverService.php

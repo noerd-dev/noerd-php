@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ModuleNamespace}}\Commands;
+
+class {{ModuleName}}UpdateCommand extends {{ModuleName}}InstallCommand
+{
+    protected $signature = 'noerd:update-{{module-name}}';
+
+    protected $description = 'Update {{ModuleName}} YAML configuration files';
+}

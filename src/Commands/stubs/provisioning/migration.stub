@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use {{SERVICE_CLASS}};
+
+/*
+ * {{DESCRIPTION}}
+ */
+return new class () extends Migration {
+    public function up(): void
+    {
+{{UP}}
+    }
+
+    public function down(): void
+    {
+{{DOWN}}
+    }
+};

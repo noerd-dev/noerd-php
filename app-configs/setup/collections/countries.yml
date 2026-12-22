@@ -1,0 +1,15 @@
+key: COUNTRIES
+title: Country
+listTitle: Countries
+description: 'List of countries'
+fields:
+  - field: name
+    label: Country Name
+    type: translatableText
+    span: 8
+    required: true
+  - field: code
+    label: Country Code
+    type: text
+    span: 4
+    required: true

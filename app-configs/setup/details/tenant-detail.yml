@@ -1,0 +1,13 @@
+title: Tenant
+description: ''
+access: admin
+channels:
+  - screen
+  #- api
+  #- mcp
+fields:
+  - field: name
+    label: Name
+    type: text
+    span: 6
+    required: true

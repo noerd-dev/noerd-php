@@ -1,0 +1,7 @@
+title: '{{AppTitle}}'
+{{access}}
+channels:
+  - screen
+sections:
+  - title: Overview
+    text: Add your first cards here.

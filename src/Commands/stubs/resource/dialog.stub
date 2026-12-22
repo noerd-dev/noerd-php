@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{Namespace}};
+
+{{imports}}
+
+final class {{Class}} extends Dialog
+{
+    public function description(): string
+    {
+        return '{{Description}}';
+    }
+
+    public function handle(string $name): void
+    {
+        $this->answer(__('Done'));
+    }
+}

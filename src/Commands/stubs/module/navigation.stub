@@ -1,0 +1,6 @@
+blocks:
+  - title: Overview
+    entries:
+      - title: Dashboard
+        route: {{module-name}}
+        icon: house

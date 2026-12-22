@@ -1,0 +1,85 @@
+{
+    "name": "noerd/framework",
+    "description": "YAML-driven framework for multi-tenant Laravel applications on Inertia: resources, generic list and detail pages, tenant apps and install/update tooling. The frontend is a package of its own (@noerd/react).",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "framework",
+        "multi-tenant",
+        "yaml",
+        "admin",
+        "crud"
+    ],
+    "homepage": "https://noerd.dev",
+    "authors": [
+        {
+            "name": "Johannes Brock"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/noerd-dev/noerd-php/issues",
+        "source": "https://github.com/noerd-dev/noerd-php",
+        "docs": "https://github.com/noerd-dev/noerd-php/tree/main/docs"
+    },
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "inertiajs/inertia-laravel": "^3.8",
+        "laravel/framework": "^13.0",
+        "laravel/prompts": "^0.3.19",
+        "symfony/yaml": "^7.1 || ^8.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.1",
+        "pestphp/pest": "^4.0 || ^5.0",
+        "laravel/pint": "^1.18",
+        "larastan/larastan": "^3.13"
+    },
+    "suggest": {
+        "orchestra/testbench": "Required by a module's own Testbench suite that binds Noerd\\Testing\\ModuleTestCase (or Noerd\\Testing\\TestCase); add it to the module's require-dev.",
+        "laravel/octane": "Runs noerd on Octane: the core resets its request state on every request."
+    },
+    "conflict": {
+        "noerd/noerd": "*",
+        "noerd/livewire": "*",
+        "noerd/modal-inertia": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Noerd\\": "src/",
+            "Noerd\\Database\\Factories\\": "database/factories/",
+            "Noerd\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Noerd\\Tests\\": "tests/"
+        },
+        "files": [
+            "src/Testing/helpers.php"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Noerd\\Providers\\NoerdServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "0.2.x-dev"
+        }
+    },
+    "scripts": {
+        "test": "pest --parallel",
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=2G"
+    }
+}

@@ -1,0 +1,35 @@
+title: Languages
+access: admin
+channels:
+  - screen
+  #- api
+  - mcp
+#openRecord:
+  #in: page # modal | page
+defaultSort:
+  field: sort_order
+  direction: asc
+actions:
+  - label: New Language
+    route: noerd.languages.create
+columns:
+  - field: code
+    label: Code
+  - field: name
+    recordTitle: true
+    label: Name
+  - field: is_active
+    label: Active
+    type: bool
+  - field: is_default
+    label: Default
+    type: bool
+  - field: sort_order
+    label: Sort Order
+  - field: action
+    actions:
+      - label: Edit
+        icon: square-pen
+        route: noerd.languages.edit
+        arguments:
+          modelId: $id

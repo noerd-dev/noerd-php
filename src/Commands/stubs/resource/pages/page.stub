@@ -1,0 +1,22 @@
+import PageLayout from '@noerd/react/components/page/PageLayout'
+import Button from '@noerd/react/components/ui/Button'
+import { useCustomPage, type CustomPageProps } from '@noerd/react/hooks'
+import { __ } from '@noerd/react/runtime'
+
+/** `custom` holds the methods of {{Class}} marked #[Tool] that the person may call. */
+export default function Page({ title, custom }: { title: string; custom: CustomPageProps<'currentTime'> }) {
+    const page = useCustomPage<{ currentTime: string }>(custom)
+
+    return (
+        <PageLayout title={title}>
+            <div className="space-y-2 text-sm">
+                {page.currentTime.available && (
+                    <Button loading={page.currentTime.processing} onClick={() => page.currentTime.run()}>
+                        {__('Show')}
+                    </Button>
+                )}
+                {page.currentTime.data && <p>{page.currentTime.data}</p>}
+            </div>
+        </PageLayout>
+    )
+}

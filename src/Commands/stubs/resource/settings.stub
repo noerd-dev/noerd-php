@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{Namespace}};
+
+{{imports}}
+
+final class {{Class}} extends Settings
+{
+    public function model(): string
+    {
+        return {{ModelShort}}::class;
+    }
+
+    public function rules(): array
+    {
+        return [];
+    }
+}

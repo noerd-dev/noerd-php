@@ -1,0 +1,10 @@
+import NoerdDashboard from '@noerd/react/components/dashboard/NoerdDashboard'
+import type { DashboardData } from '@noerd/react/components/dashboard/types'
+
+export default function Page({ dashboard }: { dashboard: DashboardData }) {
+    return (
+        <NoerdDashboard dashboard={dashboard}>
+            {/* above the sections: an introduction, shortcuts */}
+        </NoerdDashboard>
+    )
+}

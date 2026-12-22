@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Route;
+use {{ModuleNamespace}}\Dashboards\{{ModuleName}}Dashboard;
+
+Route::middleware(['noerd'])->group(function (): void {
+    Route::noerd('{{module-name}}', {{ModuleName}}Dashboard::class);
+});

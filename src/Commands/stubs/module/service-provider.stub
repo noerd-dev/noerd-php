@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ModuleNamespace}}\Providers;
+
+use {{ModuleNamespace}}\Commands\{{ModuleName}}InstallCommand;
+use {{ModuleNamespace}}\Commands\{{ModuleName}}UpdateCommand;
+use Noerd\Providers\NoerdModuleServiceProvider;
+
+class {{ModuleName}}ServiceProvider extends NoerdModuleServiceProvider
+{
+    protected string $moduleKey = '{{module-name}}';
+
+    protected array $commands = [
+        {{ModuleName}}InstallCommand::class,
+        {{ModuleName}}UpdateCommand::class,
+    ];
+}

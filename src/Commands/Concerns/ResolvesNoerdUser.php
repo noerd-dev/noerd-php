@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Noerd\Commands\Concerns;
+
+use Noerd\Models\NoerdUser;
+
+/**
+ * The `{user}` argument of the account commands: an e-mail address, a username or an id.
+ */
+trait ResolvesNoerdUser
+{
+    protected function resolveNoerdUser(string $identifier): ?NoerdUser
+    {
+        // The id last: an all-digit sign-in name would otherwise be read as an id.
+        $user = NoerdUser::findForLogin($identifier) ?? NoerdUser::findByEmail($identifier);
+
+        if ($user) {
+            return $user;
+        }
+
+        return is_numeric($identifier) ? NoerdUser::find((int) $identifier) : null;
+    }
+}

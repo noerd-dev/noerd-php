@@ -1,0 +1,6 @@
+import NoerdDetail from '@noerd/react/components/detail/NoerdDetail'
+import type { DetailData } from '@noerd/react/components/detail/types'
+
+export default function Page({ detail }: { detail: DetailData }) {
+    return <NoerdDetail detail={detail} />
+}

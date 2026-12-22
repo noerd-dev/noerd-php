@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Console\View\Components\Info;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use Noerd\Helpers\PackageMigration;
+use Symfony\Component\Console\Output\ConsoleOutput;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        if (Schema::hasTable('noerd_settings')) {
+            (new Info(new ConsoleOutput()))->render('The table [noerd_settings] exists already and is left as it is.');
+
+            return;
+        }
+
+        Schema::create('noerd_settings', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('tenant_id')->unique()->constrained('noerd_tenants')->cascadeOnDelete();
+            $table->string('currency', 3)->default('EUR');
+            $table->string('locale', 10)->nullable();
+            $table->string('default_language', 10)->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        PackageMigration::dropTable('noerd_settings', __FILE__);
+    }
+};

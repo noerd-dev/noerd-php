@@ -1,0 +1,16 @@
+import NoerdDetail from '@noerd/react/components/detail/NoerdDetail'
+import type { DetailData } from '@noerd/react/components/detail/types'
+
+export default function Page({ detail }: { detail: DetailData }) {
+    return (
+        <NoerdDetail
+            detail={detail}
+            // header={<>(replaces the YAML title)</>}
+            // actions={({ form }) => <>(extra buttons after the YAML actions)</>}
+            // panels={{ 2: ({ form }) => <>(markup below the fields of tab 2)</> }}
+            // footer={({ form }) => <>(replaces Delete/Save)</>}
+        >
+            {/* (children: below the tabs) */}
+        </NoerdDetail>
+    )
+}

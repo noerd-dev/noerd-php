@@ -1,0 +1,21 @@
+blocks:
+  - title: Administration
+    entries:
+      - title: Tenants
+        route: noerd.tenants.index
+        icon: building
+        showIfFeature: multipleTenants
+      - title: Apps
+        route: noerd.tenant-apps
+        icon: layout-grid
+      - title: Users
+        route: noerd.users.index
+        icon: users
+      - title: Languages
+        route: noerd.languages.index
+        icon: languages
+      - title: System Settings
+        route: noerd.system-settings
+        icon: settings
+  - title: Data Management
+    source: collections

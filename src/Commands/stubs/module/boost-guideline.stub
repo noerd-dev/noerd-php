@@ -1,0 +1,58 @@
+@verbatim
+## {{ModuleName}} Module
+
+The {{ModuleName}} module is a Noerd tenant app (Composer package `{{package}}`,
+namespace `{{ModuleNamespace}}`). The framework rules (lists, forms, pages, modals, themes,
+tests, translations) come from the `noerd/framework` guideline — this block only adds what is specific
+to this module.
+
+### Purpose
+- Describe what the module manages here.
+
+### Structure
+- Models: `src/Models/` — `$guarded = []`, `NoerdModel`, tables prefixed with the module key
+  (`{{table-prefix}}_{entities}`), migrations in `database/migrations/`
+- Resources (in `src/Resources/`): one `{Model}Resource` per record type, generated with
+  `php artisan noerd:make-resource {Model} --app={{module-name}}`. List and form of a resource are
+  two pages of the module (`resources/js/pages/{Entities}List.tsx`, `{Entity}Detail.tsx`, named
+  after the list and detail YAML) rendering `<NoerdList>` / `<NoerdDetail>` of `@noerd/react`. The start
+  page is `src/Dashboards/{{ModuleName}}Dashboard.php` with its YAML
+  `dashboards/{{module-name}}-dashboard.yml` and its page `{{ModuleName}}Dashboard.tsx`
+- YAML: `app-configs/{{module-name}}/{lists,details,dashboards}/` and `app-configs/{{module-name}}/navigation.yml`
+  — keep the module copy and the installed project copy (`app-configs/{{module-name}}/…`) in sync. A YAML
+  names routes (`route:`), never a component
+- Who may use a list, a form, a settings page or a page is the `apps:` of its YAML
+  (`{{MODULE_KEY}}`; `access: admin` for administrators only), the same on the screen, over REST and
+  over MCP; the dashboard too
+- Routes: `routes/{{module-name}}-routes.php` — middleware `['noerd']`, one line per class:
+  `Route::noerd('{{module-name}}', {{ModuleName}}Dashboard::class)` (route `{{module-name}}`), and per
+  resource `Route::noerd('{{module-name}}/{entities}', {Model}Resource::class)` — its list
+  (`{{module-name}}.{entities}.index`, `.bulk`) and its form (`.create`, `.store`, `.show` — the
+  record to read —, `.edit` — its form —, `.update`, `.destroy`, `.changed`); `->except([...])` leaves
+  routes out
+- Frontend: `resources/js/noerd-module.ts` registers `pages/**/*.tsx` as the Inertia pages
+  `{{module-name}}/{Name}` and `fields/**/*.tsx` as the elements `{{module-name}}::{name}`
+- Tenant app name is `{{MODULE_KEY}}` (uppercase) — gates and test traits compare exactly
+- Translations: `resources/lang/{de,es,fr}.json` (English keys)
+- Migrations / factories / seeders / tests live inside the module; seeders are demo data only
+  (`$seeders` of the provider), data an installation needs comes by migration
+
+### Commands
+- `php artisan noerd:install-{{module-name}}` — installs YAML configs, registers the tenant app, runs migrations
+- `php artisan noerd:update-{{module-name}}` — idempotent update of the YAML configs (picked up by
+  `noerd:update-all`)
+- `php artisan noerd:make-resource {Model} --app={{module-name}}` — generates the resource
+  class, the pages of list + form, their YAML, its route line and the navigation entry for a model
+  of this module
+- `php artisan noerd:make-custom-page {name} --app={{module-name}}` — a custom page: its class, its YAML, the
+  page `resources/js/pages/{Name}.tsx` and its route line
+
+### Tests
+- Pest tests in `tests/`; run with `php artisan test --compact app-modules/{{module-name}}/tests`
+- Prove mechanics, never the current YAML configuration (see the `noerd-testing` skill)
+
+### Reference implementations
+- List the resources and pages of this module that show a pattern well (e.g. a resource with an
+  action, a page of its own, a field element) — agents use them as the starting point instead of a
+  host project's notes.
+@endverbatim

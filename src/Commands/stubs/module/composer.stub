@@ -1,0 +1,26 @@
+{
+    "name": "{{package}}",
+    "description": "A noerd module",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "noerd/framework": "{{noerd-constraint}}"
+    },
+    "autoload": {
+        "psr-4": {
+            "{{ModuleNamespaceJson}}\\": "src/",
+            "{{ModuleNamespaceJson}}\\Database\\Factories\\": "database/factories/",
+            "{{ModuleNamespaceJson}}\\Database\\Seeders\\": "database/seeders/",
+            "{{ModuleNamespaceJson}}\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "extra": {
+        "laravel": {
+            "providers": [
+                "{{ModuleNamespaceJson}}\\Providers\\{{ModuleName}}ServiceProvider"
+            ]
+        }
+    }
+}

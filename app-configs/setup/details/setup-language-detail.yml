@@ -1,0 +1,32 @@
+title: Language
+access: admin
+channels:
+  - screen
+  #- api
+  - mcp
+fields:
+  - field: code
+    label: Language
+    type: select
+    options:
+      picklist: adminLanguages
+    span: 3
+    required: true
+  - field: name
+    label: Name
+    type: text
+    span: 6
+    required: true
+  - field: sort_order
+    label: Sort Order
+    type: number
+    span: 3
+  - field: is_active
+    label: Active
+    type: checkbox
+    default: true
+    span: 6
+  - field: is_default
+    label: Default
+    type: checkbox
+    span: 6

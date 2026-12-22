@@ -1,0 +1,7 @@
+import type { NoerdModuleApi } from '@noerd/react/runtime'
+
+/** Registers `pages/Report.tsx` as the page `{{module-name}}/Report` and `fields/color.tsx` as the element `{{module-name}}::color`. */
+export default function register{{ModuleName}}(api: NoerdModuleApi): void {
+    api.pages.registerGlob(import.meta.glob('./pages/**/*.tsx'), { prefix: '{{module-name}}' })
+    api.fields.registerGlob(import.meta.glob('./fields/**/*.tsx'), { prefix: '{{module-name}}' })
+}

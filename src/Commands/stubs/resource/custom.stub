@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{Namespace}};
+
+{{imports}}
+
+final class {{Class}} extends CustomPage
+{
+    public function props(?Model $record, array $query = []): array
+    {
+        return [
+            'title' => __('{{ModelTitle}}'),
+        ];
+    }
+
+    #[Tool('Answers the current date and time.', readOnly: true)]
+    public function currentTime(): string
+    {
+        return FormatHelper::dateTime(now());
+    }
+}

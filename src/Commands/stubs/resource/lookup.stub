@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{Namespace}};
+
+{{imports}}
+
+final class {{Class}} extends Lookup
+{
+    protected string $resource = {{ResourceShort}}::class;
+
+    public function description(): string
+    {
+        return '{{Description}}';
+    }
+
+    public function handle({{record}}): mixed
+    {
+        return null;
+    }
+}
