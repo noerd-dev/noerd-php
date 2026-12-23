@@ -13,8 +13,15 @@ cd noerd-php
 composer install
 ```
 
-Or inside a project, as a git submodule with a Composer path repository (see the README,
-"Help and contributing").
+Or inside a project, as a git submodule with a Composer path repository. Changes in
+`app-modules/noerd` take effect at once:
+
+```bash
+git submodule add https://github.com/noerd-dev/noerd-php.git app-modules/noerd
+composer config repositories.noerd '{"type": "path", "url": "app-modules/noerd", "options": {"symlink": true}}'
+composer require noerd/framework:@dev
+php artisan noerd:install
+```
 
 ## Tests, style and analysis
 
@@ -40,8 +47,27 @@ current content of a shipped YAML.
 - CI runs the tests, Pint and Larastan; a pull request is squash-merged once they are green.
 - A commit message is one concise sentence describing the change.
 - Do not change the dependencies in `composer.json` without agreeing on it first in an issue.
-- A change of the public API (see "API stability" in the README) is listed in
+- A change of the public API (see [API stability](#api-stability)) is listed in
   [`CHANGELOG.md`](CHANGELOG.md) under "Unreleased".
+
+## API stability
+
+noerd is in its `0.x` series. The public API is what an application and a module build on:
+
+- the resource classes (`Noerd\Resources\Resource`, `ModelResource`) with their hooks, the
+  `ResourceGateway` and the static API of a resource
+- actions, dialogs and lookups (`Action`, `Dialog`, `Lookup`), custom pages with their `#[Tool]`
+  methods, settings (`Noerd\Settings`) and dashboards (`Noerd\Dashboard`)
+- `Route::noerd()`, the hooks of `NoerdModuleServiceProvider` and the registries the
+  [documentation](docs/README.md) names
+- the traits `NoerdModel` and `BelongsToTenant`
+- the test API in `src/Testing/` (`Noerd\Testing\`)
+- the YAML schema of the app configs (`resources/schema/app-configs.json`)
+
+Internal is everything marked `@internal`. It may change in any release.
+
+While noerd is at `0.x`, a breaking change of the public API comes only with a new minor version
+(`0.2` → `0.3`), never with a patch release, and is listed in the [changelog](CHANGELOG.md).
 
 ## Documentation
 
