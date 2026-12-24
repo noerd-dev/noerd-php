@@ -57,6 +57,19 @@ it('searches a plain text anywhere in the column and takes wildcards literally',
         ->and($query->getBindings())->toBe(['%50!%!_a!!b%']);
 });
 
+it('ignores the case of a value inside JSON on MySQL and MariaDB', function (string $driver): void {
+    config()->set('database.connections.zz_json', ['driver' => $driver, 'host' => 'zz.invalid', 'database' => 'zz', 'prefix' => '']);
+    $sql = function (string $field): string {
+        $query = NoerdTenant::on('zz_json');
+        ColumnFilterParser::applyLikeContains($query, $field, 'steff');
+
+        return $query->getQuery()->wheres[0]['sql'];
+    };
+
+    expect($sql('custom_attributes->nickname'))->toContain("using utf8mb4) collate utf8mb4_unicode_ci like ? escape '!'")
+        ->and($sql('name'))->not->toContain('collate');
+})->with(['mysql', 'mariadb']);
+
 it('compares a column with the value of the filter', function (string $field, string $type, string $raw, string $operator, mixed $value): void {
     $wheres = zzFilterWheres($field, $type, $raw);
 

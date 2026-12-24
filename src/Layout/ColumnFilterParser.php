@@ -88,13 +88,19 @@ final class ColumnFilterParser
     }
 
     /**
-     * The explicit `!` escape works on every driver: sqlite has no default LIKE escape.
+     * The explicit `!` escape works on every driver: sqlite has no default LIKE escape. A value inside JSON is binary to
+     * MySQL and MariaDB, so it gets a collation that ignores case like the one of a text column.
      *
      * @param  Builder<Model>  $query
      */
     public static function applyLikeContains(Builder $query, string $field, string $value, string $boolean = 'and'): void
     {
         $wrapped = $query->getQuery()->getGrammar()->wrap($field);
+
+        if (str_contains($field, '->') && in_array($query->getModel()->getConnection()->getDriverName(), ['mysql', 'mariadb'], true)) {
+            $wrapped = "convert({$wrapped} using utf8mb4) collate utf8mb4_unicode_ci";
+        }
+
         $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $value);
 
         $query->whereRaw("{$wrapped} like ? escape '!'", ['%' . $escaped . '%'], $boolean);
