@@ -113,6 +113,15 @@ describe('the search', function (): void {
         expect($this->gateway->listOf('zz_note', ResourceContext::api())->searchColumns)->toBe(['email'])
             ->and(($this->titles)(['search' => 'alpha']))->toBe(['Beta']);
     });
+
+    it('finds a key of custom_attributes whatever its case', function (): void {
+        $this->registerNote(fields: ['custom_attributes.nickname' => ['type' => 'string', 'nullable' => true]]);
+        $this->writeNoteList(config: ['searchableColumns' => ['custom_attributes.nickname']]);
+        $this->alpha->update(['custom_attributes' => ['nickname' => 'Steffi']]);
+
+        expect(($this->titles)(['search' => 'steff']))->toBe(['Alpha'])
+            ->and(($this->titles)(['search' => 'STEFF']))->toBe(['Alpha']);
+    });
 });
 
 describe('the rows', function (): void {
