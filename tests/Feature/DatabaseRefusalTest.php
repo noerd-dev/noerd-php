@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Noerd\Helpers\NoerdAuth;
 use Noerd\Helpers\SchemaColumnCache;
@@ -82,18 +80,6 @@ function zzShelfErrors(Closure $write): array
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_unique_shelves', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('code')->nullable();
-        $table->string('hall')->nullable();
-        $table->string('place')->nullable();
-        $table->foreignId('parent_id')->nullable()->constrained('zz_unique_shelves')->restrictOnDelete();
-        $table->timestamps();
-        $table->unique(['tenant_id', 'code']);
-        $table->unique(['hall', 'place']);
-    });
-    $this->reopenTransaction();
     SchemaColumnCache::clear();
 
     writeScreenYaml('zzunique::zz-unique-shelves-list', ['columns' => [['field' => 'code']]]);
@@ -108,8 +94,6 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     ZzUniqueShelfResource::$creates = null;
-    DB::table('zz_unique_shelves')->update(['parent_id' => null]);
-    Schema::dropIfExists('zz_unique_shelves');
     File::deleteDirectory(appConfigsPath('zzunique'));
     SchemaColumnCache::clear();
     StaticConfigHelper::flushRuntimeCaches();

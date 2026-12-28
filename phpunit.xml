@@ -12,6 +12,8 @@
         <env name="APP_ENV" value="testing"/>
         <env name="NOERD_TESTBENCH_DB" value="testing"/>
         <env name="LOG_CHANNEL" value="null"/>
+        <!-- Gives every parallel process its own database; Pest leaves it out for a Testbench package. -->
+        <server name="LARAVEL_PARALLEL_TESTING" value="1"/>
     </php>
     <source>
         <include>

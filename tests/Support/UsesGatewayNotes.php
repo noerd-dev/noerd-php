@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Noerd\Tests\Support;
 
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Helpers\NoerdAuth;
 use Noerd\Helpers\StaticConfigHelper;
 use Noerd\Helpers\TenantHelper;
@@ -27,18 +25,6 @@ trait UsesGatewayNotes
 
     protected function setUpUsesGatewayNotes(): void
     {
-        Schema::create('zz_gateway_notes', function (Blueprint $table): void {
-            $table->id();
-            $table->foreignId('tenant_id');
-            $table->string('title');
-            $table->string('email')->nullable();
-            $table->string('status')->nullable();
-            $table->foreignId('parent_id')->nullable();
-            $table->json('custom_attributes')->nullable();
-            $table->timestamps();
-        });
-        $this->reopenTransaction();
-
         app(ResourceDirectory::class)->addNamespace('Noerd\\Tests\\Support\\GatewaySteps\\Resources');
         $this->registerNote();
         $this->writeNoteList(['title', 'email', 'status', 'parent_id']);
@@ -48,7 +34,6 @@ trait UsesGatewayNotes
     protected function tearDownUsesGatewayNotes(): void
     {
         ZzGatewayNoteResource::$startValues = null;
-        Schema::dropIfExists('zz_gateway_notes');
         File::deleteDirectory(appConfigsPath('zzgateway'));
         File::deleteDirectory(appConfigsPath('zzgateapp'));
         StaticConfigHelper::flushRuntimeCaches();

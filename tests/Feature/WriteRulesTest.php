@@ -5,10 +5,8 @@ declare(strict_types=1);
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Noerd\Data\RelationFieldDefinition;
 use Noerd\Data\RelationFormDefinition;
@@ -135,26 +133,12 @@ function zzRuleErrors(Closure $call): array
 beforeEach(function (): void {
     actingAsNoerdUserForApp('ZZRULE');
 
-    Schema::create('zz_rule_things', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->unsignedBigInteger('other_id')->nullable();
-        $table->string('title')->nullable();
-        $table->string('kind')->nullable();
-        $table->text('body')->nullable();
-        $table->json('texts')->nullable();
-        $table->json('settings')->nullable();
-        $table->json('custom_attributes')->nullable();
-        $table->timestamps();
-    });
-
     zzRuleList();
     zzDefineRuleThing();
     $this->gateway = app(ResourceGateway::class);
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_rule_things');
     File::deleteDirectory(appConfigsPath('zzrule'));
     StaticConfigHelper::flushRuntimeCaches();
 });

@@ -3,13 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Noerd\Helpers\NoerdAuth;
-use Noerd\Helpers\SchemaColumnCache;
 use Noerd\Lint\TenantLinter;
 use Noerd\Models\NoerdTenant;
 use Noerd\Resources\Definition\InvalidResourceDefinitionException;
@@ -40,6 +37,16 @@ class ZzUnscopedThing extends Model
     protected $guarded = [];
 }
 
+class ZzTenantlessThing extends ZzTenantColumnThing
+{
+    protected $table = 'zz_tenantless_things';
+}
+
+class ZzSharedThing extends ZzUnscopedThing
+{
+    protected $table = 'zz_tenantless_things';
+}
+
 class ZzTenantColumnThingResource extends ModelResource
 {
     protected string|false|null $listYaml = 'zztencol::zz-tenant-column-things-list';
@@ -58,6 +65,22 @@ class ZzUnscopedThingResource extends ZzTenantColumnThingResource
     }
 }
 
+class ZzTenantlessThingResource extends ZzTenantColumnThingResource
+{
+    public static function model(): string
+    {
+        return ZzTenantlessThing::class;
+    }
+}
+
+class ZzSharedThingResource extends ZzTenantColumnThingResource
+{
+    public static function model(): string
+    {
+        return ZzSharedThing::class;
+    }
+}
+
 /**
  * @return list<array{file: string, location: string, severity: string, message: string}>
  */
@@ -65,7 +88,7 @@ function zzTenantIssues(): array
 {
     return array_values(array_filter(
         app(TenantLinter::class)->lint(),
-        fn(array $issue): bool => str_contains($issue['message'], 'zz_tenant_column_thing'),
+        fn(array $issue): bool => Str::contains($issue['message'], ['zz_tenant_column_thing', 'zz_tenantless_things']),
     ));
 }
 
@@ -84,25 +107,6 @@ function zzRegisterTenantColumnThing(?string $column = 'tenant_id', string $reso
             'tenant_id' => ['type' => 'integer', 'nullable' => true],
         ],
     ]);
-}
-
-/**
- * @param  list<string>  $tenantColumns  the integer columns next to the title
- */
-function zzTenantColumnTable(array $tenantColumns): void
-{
-    Schema::create('zz_tenant_column_things', function (Blueprint $table) use ($tenantColumns): void {
-        $table->id();
-        $table->string('title');
-
-        foreach ($tenantColumns as $column) {
-            $table->unsignedBigInteger($column)->nullable();
-        }
-
-        $table->timestamps();
-    });
-
-    SchemaColumnCache::clear();
 }
 
 function zzTenantColumnContext(?int $tenantId = null): ResourceContext
@@ -132,13 +136,10 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     File::deleteDirectory(appConfigsPath('zztencol'));
-    Schema::dropIfExists('zz_tenant_column_things');
-    SchemaColumnCache::clear();
 });
 
 it('narrows and stamps by the tenant, with one tenant as with several', function (bool $multiple): void {
     config(['noerd.tenants.enabled' => $multiple]);
-    zzTenantColumnTable(['tenant_id']);
     $other = NoerdTenant::factory()->create();
     inTenant($other, fn() => ZzTenantColumnThing::query()->create(['title' => 'Foreign']));
 
@@ -151,7 +152,6 @@ it('narrows and stamps by the tenant, with one tenant as with several', function
 
 it('refuses a model without the tenant trait, at the call and in the lint, also with one tenant', function (): void {
     config(['noerd.tenants.enabled' => false]);
-    zzTenantColumnTable(['tenant_id']);
     zzRegisterTenantColumnThing(resource: ZzUnscopedThingResource::class);
 
     $issues = zzTenantIssues();
@@ -165,16 +165,15 @@ it('refuses a model without the tenant trait, at the call and in the lint, also 
 });
 
 it('reports a table without the column a model of a tenant needs', function (): void {
-    zzTenantColumnTable([]);
+    zzRegisterTenantColumnThing(resource: ZzTenantlessThingResource::class);
 
     expect(zzTenantIssues())->toHaveCount(1)
-        ->and(zzTenantIssues()[0]['message'])->toContain('zz_tenant_column_things');
+        ->and(zzTenantIssues()[0]['message'])->toContain('zz_tenantless_things');
 });
 
 it('shares the records between the tenants when the resource says so', function (): void {
-    zzTenantColumnTable([]);
-    zzRegisterTenantColumnThing(null, ZzUnscopedThingResource::class);
-    ZzUnscopedThing::query()->create(['title' => 'Existing']);
+    zzRegisterTenantColumnThing(null, ZzSharedThingResource::class);
+    ZzSharedThing::query()->create(['title' => 'Existing']);
 
     app(ResourceGateway::class)->create('zz_tenant_column_thing', zzTenantColumnContext(), ['title' => 'New']);
 
@@ -183,7 +182,6 @@ it('shares the records between the tenants when the resource says so', function 
 });
 
 it('reports a model of no resource whose table names a tenant', function (): void {
-    zzTenantColumnTable(['tenant_id']);
     app(ResourceRegistry::class)->forget('zz_tenant_column_thing');
     $namespace = Str::beforeLast(ResourceNamespace::of([]), '\\');
     $models = ResourceNamespace::root() . '/' . $namespace . '/Models';

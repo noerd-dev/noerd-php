@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Noerd\Contracts\TenantSingletonContract;
 use Noerd\Helpers\AccessHelper;
@@ -178,16 +176,6 @@ class ZzYamlChannelSettings extends Settings
 
 function zzDatedSettings(): void
 {
-    Schema::create('zz_dated_settings', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id')->unique();
-        $table->date('starts_on')->nullable();
-        $table->dateTime('opens_at')->nullable();
-        $table->string('note')->nullable();
-        $table->timestamps();
-    });
-    test()->reopenTransaction();
-
     app(SettingsRegistry::class)->register('zz-dated', ZzDatedSettings::class);
 }
 
@@ -204,7 +192,6 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_dated_settings');
     File::deleteDirectory(appConfigsPath('zzchannels'));
 });
 

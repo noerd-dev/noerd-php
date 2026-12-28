@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia;
 use Noerd\Helpers\RoutePrefix;
@@ -82,17 +80,6 @@ beforeEach(function (): void {
     $this->startThrowawayProject();
     $this->addProjectApp('zzgen');
 
-    Schema::create('zz_generated_things', function (Blueprint $table): void {
-        $table->id();
-        $table->unsignedBigInteger('tenant_id')->nullable();
-        $table->string('name');
-        $table->text('note')->nullable();
-        $table->boolean('is_active')->default(true);
-        $table->json('settings')->nullable();
-        $table->text('internal_note')->nullable();
-        $table->string('api_token')->nullable();
-        $table->timestamps();
-    });
 });
 
 dataset('screen generators', [
@@ -505,13 +492,6 @@ describe('noerd:make-settings', function (): void {
     });
 
     it('describes the columns of the table like a form', function (): void {
-        Schema::create('zz_limit_settings', function (Blueprint $table): void {
-            $table->id();
-            $table->unsignedBigInteger('tenant_id');
-            $table->string('sender');
-            $table->string('currency')->default('EUR');
-            $table->integer('max_guests');
-        });
         File::ensureDirectoryExists(app_path('Models'));
         File::put(app_path('Models/ZzLimitSettings.php'), "<?php\n\nnamespace App\\Models;\n\nclass ZzLimitSettings extends \\Noerd\\Models\\NoerdSettings\n{\n    protected \$table = 'zz_limit_settings';\n}\n");
         ResourceNamespace::load('App\\', app_path());

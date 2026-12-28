@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Auth\Events\Login;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Listeners\RecordLogin;
 use Noerd\Models\NoerdLogin;
 use Noerd\Models\NoerdUser;
@@ -100,14 +98,6 @@ describe('sign-in name', function (): void {
 });
 
 it('saves an account of a host model whose table has no username column', function (): void {
-    Schema::create('zz_console_users', function (Blueprint $table): void {
-        $table->id();
-        $table->string('name')->nullable();
-        $table->string('email')->unique();
-        $table->string('password');
-        $table->rememberToken();
-        $table->timestamps();
-    });
     $user = ZzConsoleUser::query()->create(['name' => 'Operator', 'email' => 'operator@example.test', 'password' => 'password']);
 
     $user->update(['name' => 'Renamed']);

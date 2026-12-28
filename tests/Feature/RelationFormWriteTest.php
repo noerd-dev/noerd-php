@@ -5,11 +5,9 @@ declare(strict_types=1);
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Noerd\Data\RelationFormDefinition;
 use Noerd\Helpers\AccessHelper;
@@ -87,21 +85,6 @@ function zzRfDeny(string $gate): void
 beforeEach(function (): void {
     $this->tenantId = actingAsNoerdUserForApp('ZZRF')->selected_tenant_id;
 
-    Schema::create('zz_rf_partners', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('name');
-        $table->string('city')->nullable();
-        $table->timestamps();
-    });
-    Schema::create('zz_rf_owners', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->unsignedBigInteger('partner_id')->nullable();
-        $table->string('title')->nullable();
-        $table->timestamps();
-    });
-
     writeScreenYaml('zzrf::zz-rf-owners-list', ['columns' => [['field' => 'title', 'label' => 'Title']]]);
     writeScreenYaml('zzrf::zz-rf-owner-detail', ['fields' => [
         ['field' => 'title', 'type' => 'text'],
@@ -114,8 +97,6 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_rf_owners');
-    Schema::dropIfExists('zz_rf_partners');
     File::deleteDirectory(appConfigsPath('zzrf'));
     StaticConfigHelper::flushRuntimeCaches();
 });
