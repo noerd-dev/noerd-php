@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Helpers\StaticConfigHelper;
 use Noerd\Lint\ConfigLinter;
 use Noerd\Lint\ResourceLayoutLinter;
@@ -99,19 +97,11 @@ function zzLayoutErrors(string $resource = ZzLintNoteResource::class): array
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_lint_notes', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->foreignId('parent_id')->nullable();
-        $table->string('title');
-    });
-
     zzLintLayout('lists/zz-lint-notes-list.yml', "columns:\n  - field: title\n");
     zzLintLayout('details/zz-lint-note-detail.yml', "fields:\n  - field: title\n    type: text\n");
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_lint_notes');
     File::deleteDirectory(appConfigsPath('zzlint'));
     StaticConfigHelper::flushRuntimeCaches();
 });

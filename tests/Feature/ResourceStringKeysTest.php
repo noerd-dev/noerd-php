@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Testing\AssertableInertia;
 use Noerd\Helpers\NoerdAuth;
 use Noerd\Helpers\StaticConfigHelper;
@@ -23,13 +21,6 @@ beforeEach(function (): void {
     $user = actingAsNoerdUserForApp('ZZULID');
     $this->tenantId = $user->selected_tenant_id;
 
-    Schema::create('zz_ulid_notes', function (Blueprint $table): void {
-        $table->ulid('id')->primary();
-        $table->foreignId('tenant_id');
-        $table->string('title');
-        $table->timestamps();
-    });
-
     $channels = ['screen', 'api'];
     writeScreenYaml('zzulid::zz-ulid-notes-list', ['channels' => $channels, 'columns' => [['field' => 'title', 'label' => 'Title']], 'bulkActions' => [['label' => 'Retitle', 'dialog' => 'retitle_zz_ulid_note']]]);
     writeScreenYaml('zzulid::zz-ulid-note-detail', ['channels' => $channels, 'fields' => [['field' => 'title', 'type' => 'text']]], 'detail');
@@ -41,7 +32,6 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_ulid_notes');
     File::deleteDirectory(appConfigsPath('zzulid'));
     app(ResourceDirectory::class)->forget();
     StaticConfigHelper::flushRuntimeCaches();

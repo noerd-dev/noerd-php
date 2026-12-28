@@ -199,40 +199,10 @@ beforeEach(function (): void {
         writeScreenYaml("zztable::zz-table-{$list}-list");
     }
 
-    Schema::create('zz_table_owners', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('name', 80);
-        $table->timestamps();
-    });
-
-    Schema::create('zz_table_things', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->char('uuid', 36)->nullable();
-        $table->string('title', 120);
-        $table->char('code', 2)->nullable();
-        $table->text('note')->nullable();
-        $table->decimal('amount', 8, 2)->nullable();
-        $table->boolean('done')->default(false);
-        $table->integer('priority');
-        $table->integer('rank')->default(7);
-        $table->date('due_on')->nullable();
-        $table->string('state')->nullable();
-        $table->json('settings')->nullable();
-        $table->string('secret')->nullable();
-        $table->string('internal')->nullable();
-        $table->foreignId('owner_id')->nullable()->constrained('zz_table_owners');
-        $table->json('custom_attributes')->nullable();
-        $table->timestamps();
-        $table->softDeletes();
-    });
 });
 
 afterEach(function (): void {
     File::deleteDirectory(appConfigsPath('zztable'));
-    Schema::dropIfExists('zz_table_things');
-    Schema::dropIfExists('zz_table_owners');
 });
 
 describe('the fields of a table', function (): void {
@@ -393,19 +363,8 @@ describe('a field no channel writes', function (): void {
 
 describe('a column that looks like a secret', function (): void {
     beforeEach(function (): void {
-        Schema::create('zz_table_keys', function (Blueprint $table): void {
-            $table->id();
-            $table->foreignId('tenant_id');
-            $table->string('title');
-            $table->string('api_token')->nullable();
-            $table->timestamps();
-        });
         $this->key = ZzTableKey::create(['title' => 'Mail', 'api_token' => 'tok-1']);
         $this->context = zzTableContext(['title' => 'text', 'api_token' => 'text'], ['title', 'api_token'], ResourceContext::SCREEN);
-    });
-
-    afterEach(function (): void {
-        Schema::dropIfExists('zz_table_keys');
     });
 
     it('is written but never read, searched or filtered by', function (): void {

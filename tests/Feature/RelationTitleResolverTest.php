@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Data\RelationFieldDefinition;
 use Noerd\Helpers\AccessHelper;
 use Noerd\Models\NoerdTenant;
@@ -47,24 +45,10 @@ beforeEach(function (): void {
     $this->actingAs($user);
     $this->tenantId = (int) $user->selected_tenant_id;
 
-    Schema::create('zz_titled_widgets', function (Blueprint $table): void {
-        $table->id();
-        $table->string('name')->nullable();
-        $table->timestamps();
-    });
-    Schema::create('zz_titled_gadgets', function (Blueprint $table): void {
-        $table->id();
-        $table->unsignedBigInteger('tenant_id')->nullable();
-        $table->string('name')->nullable();
-        $table->timestamps();
-    });
-
     $this->relationTitleResolverService = app(RelationTitleResolverService::class);
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_titled_widgets');
-    Schema::dropIfExists('zz_titled_gadgets');
     Relation::morphMap([], false);
 });
 

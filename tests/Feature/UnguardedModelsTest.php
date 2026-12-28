@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Noerd\Helpers\NoerdAuth;
 use Noerd\Helpers\SchemaColumnCache;
@@ -57,15 +55,6 @@ class ZzPlainNoteResource extends ZzSealedNoteResource
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_sealed_notes', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('title');
-        $table->string('approved')->default('no');
-        $table->timestamps();
-    });
-    $this->reopenTransaction();
-
     writeScreenYaml('zzsealed::zz-sealed-notes-list', ['columns' => [['field' => 'title'], ['field' => 'approved']]]);
     writeScreenYaml('zzsealed::zz-sealed-note-detail', ['fields' => [
         ['field' => 'title', 'type' => 'text'],
@@ -86,7 +75,6 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     Model::reguard();
-    Schema::dropIfExists('zz_sealed_notes');
     File::deleteDirectory(appConfigsPath('zzsealed'));
     SchemaColumnCache::clear();
 });

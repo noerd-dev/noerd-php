@@ -3,9 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Data\RelationFormDefinition;
 use Noerd\Exceptions\MissingTenantContextException;
 use Noerd\Layout\RelationFormSync;
@@ -80,20 +78,9 @@ function zzRegisterTenantRecord(string $key = 'zz_tenant_record', bool $owns = t
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_tenant_records', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('title');
-        $table->timestamps();
-    });
-
-    $this->reopenTransaction();
-
     zzRegisterTenantRecord();
     [$this->tenant, $this->other] = NoerdTenant::factory()->count(2)->create();
 });
-
-afterEach(fn() => Schema::dropIfExists('zz_tenant_records'));
 
 it('finds the resource of a model and of its subclass', function (): void {
     $resourceRegistry = app(ResourceRegistry::class);

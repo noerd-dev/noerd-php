@@ -2,18 +2,17 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Commands\MakeDashboardCommand;
 use Noerd\Models\NoerdApp;
 use Noerd\Models\NoerdSettings;
 use Noerd\Resources\Definition\ResourceDirectory;
 use Noerd\Tests\Support\ResourceNamespace;
 use Noerd\Tests\Support\UsesThrowawayProject;
-use Noerd\Tests\Support\ZzGeneratedThing;
+use Noerd\Tests\Support\ZzEmptyThing;
+use Noerd\Tests\Support\ZzTablelessThing;
 use Noerd\Tests\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
@@ -76,11 +75,9 @@ describe('the model', function (): void {
     ]);
 
     it('is refused without a table that has columns to show', function (): void {
-        $arguments = ['model' => ZzGeneratedThing::class, '--app' => 'zzgen', '--no-interaction' => true];
-        $this->artisan('noerd:make-resource', $arguments)->assertFailed()->run();
-
-        Schema::create('zz_generated_things', fn(Blueprint $table) => $table->id());
-        $this->artisan('noerd:make-resource', $arguments)->expectsOutput('No columns found after filtering.')->assertFailed()->run();
+        $arguments = ['--app' => 'zzgen', '--no-interaction' => true];
+        $this->artisan('noerd:make-resource', ['model' => ZzTablelessThing::class, ...$arguments])->assertFailed()->run();
+        $this->artisan('noerd:make-resource', ['model' => ZzEmptyThing::class, ...$arguments])->expectsOutput('No columns found after filtering.')->assertFailed()->run();
 
         expect(app_path())->not->toBeDirectory();
     });

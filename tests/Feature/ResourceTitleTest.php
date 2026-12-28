@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Data\RelationFieldDefinition;
 use Noerd\Models\NoerdTenant;
 use Noerd\Resources\ModelResource;
@@ -52,22 +50,12 @@ function zzTitledThing(array $attributes): ZzTitledThing
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_titled_things', function (Blueprint $table): void {
-        $table->id();
-        $table->unsignedBigInteger('tenant_id');
-        $table->string('number')->nullable();
-        $table->string('name')->nullable();
-        $table->date('issued_on')->nullable();
-        $table->timestamps();
-    });
-
     $this->tenant = NoerdTenant::factory()->create();
     app(ResourceRegistry::class)->register(ZzTitledThingResource::class, 'zz_titled_thing');
 });
 
 afterEach(function (): void {
     File::deleteDirectory(appConfigsPath('zztitle'));
-    Schema::dropIfExists('zz_titled_things');
 });
 
 it('names a record by the first column of its list that holds a text', function (): void {

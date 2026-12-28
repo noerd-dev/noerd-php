@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Contracts\DefinesPositionColumns;
 use Noerd\Data\Positions\PositionColumn;
 use Noerd\Helpers\SchemaColumnCache;
@@ -75,26 +73,9 @@ function zzResolvedArrays(array $columns): array
 beforeEach(function (): void {
     SchemaColumnCache::clear();
 
-    Schema::create('zz_positions', function (Blueprint $table): void {
-        $table->id();
-        $table->unsignedBigInteger('tenant_id')->nullable();
-        $table->unsignedBigInteger('invoice_id')->nullable();
-        $table->decimal('quantity', 10, 2)->default(1);
-        $table->string('name')->nullable();
-        $table->decimal('price', 10, 2)->default(0);
-        $table->decimal('total', 10, 2)->default(0);
-        $table->decimal('total_tax', 10, 2)->default(0);
-        $table->string('comment')->nullable();
-        $table->json('wishes')->nullable();
-        $table->date('delivered_on')->nullable();
-        $table->boolean('express')->default(false);
-        $table->string('unit')->nullable();
-        $table->timestamps();
-    });
 });
 
 afterEach(function (): void {
-    Schema::dropIfExists('zz_positions');
     SchemaColumnCache::clear();
 });
 

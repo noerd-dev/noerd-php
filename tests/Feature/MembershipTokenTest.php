@@ -3,13 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Models\NoerdTenant;
 use Noerd\Models\NoerdUser;
 use Noerd\Resources\Api\MembershipTokens;
@@ -52,14 +50,6 @@ function zzTokenTitles(string $token): array
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_token_notes', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('title');
-        $table->timestamps();
-    });
-    $this->reopenTransaction();
-
     writeScreenYaml('zztoken::zz-token-notes-list', ['access' => 'admin']);
     app(ResourceRegistry::class)->register(ZzTokenNoteResource::class, 'zz_token_note', [
         'plural' => 'zz_token_notes',
@@ -82,7 +72,6 @@ beforeEach(function (): void {
 afterEach(function (): void {
     File::deleteDirectory(appConfigsPath('zztoken'));
     app(ResourceRegistry::class)->forget('zz_token_note');
-    Schema::dropIfExists('zz_token_notes');
 });
 
 it('acts as the person in the tenant of the membership, whatever tenant they selected', function (): void {

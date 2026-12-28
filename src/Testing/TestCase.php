@@ -14,6 +14,10 @@ use Inertia\ServiceProvider as InertiaServiceProvider;
 use Noerd\Helpers\StaticConfigHelper;
 use Noerd\Models\NoerdUser;
 use Noerd\Providers\NoerdServiceProvider;
+
+use function Orchestra\Testbench\default_migration_path;
+use function Orchestra\Testbench\load_migration_paths;
+
 use Orchestra\Testbench\TestCase as BaseTestCase;
 use PDO;
 use Throwable;
@@ -144,9 +148,9 @@ abstract class TestCase extends BaseTestCase
 
     protected function defineDatabaseMigrations(): void
     {
-        // Only for RefreshDatabase tests: otherwise testbench migrates eagerly and prompts on rollback.
+        // Not loadMigrationsFrom(): it migrates eagerly and rolls back after each test, a rebuild per test on a real database.
         if (static::usesRefreshDatabaseTestingConcern()) {
-            $this->loadMigrationsFrom(\Orchestra\Testbench\default_migration_path());
+            load_migration_paths($this->app, default_migration_path());
         }
     }
 

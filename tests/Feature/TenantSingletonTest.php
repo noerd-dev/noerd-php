@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Contracts\TenantSingletonContract;
 use Noerd\Helpers\TenantHelper;
 use Noerd\Models\NoerdTenant;
@@ -33,21 +31,10 @@ class ZzSingletonSetting extends Model implements TenantSingletonContract
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_singleton_settings', function (Blueprint $table): void {
-        $table->id();
-        $table->unsignedBigInteger('tenant_id');
-        $table->string('color')->nullable();
-        $table->integer('limit')->default(0);
-        $table->timestamps();
-    });
-    $this->reopenTransaction();
-
     [$this->tenant, $this->other] = NoerdTenant::factory()->count(2)->create();
     $this->actingAs(NoerdUser::factory()->create(), 'noerd');
     TenantHelper::setSelectedTenantId($this->tenant->id);
 });
-
-afterEach(fn() => Schema::dropIfExists('zz_singleton_settings'));
 
 it('answers an unsaved instance with the defaults for a tenant without a row', function (): void {
     $settings = ZzSingletonSetting::forTenant();

@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Lint\ConfigLinter;
 use Noerd\Resources\ModelResource;
 use Noerd\Resources\ResourceRegistry;
@@ -65,17 +63,11 @@ function zzGuardedIssues(): array
 
 beforeEach(function (): void {
     writeScreenYaml('zzguarded::zz-guarded-things-list');
-    Schema::create('zz_guarded_things', function (Blueprint $table): void {
-        $table->id();
-        $table->foreignId('tenant_id');
-        $table->string('title');
-    });
 });
 
 afterEach(function (): void {
     app(ResourceRegistry::class)->forget('zz_guarded_thing');
     File::deleteDirectory(appConfigsPath('zzguarded'));
-    Schema::dropIfExists('zz_guarded_things');
 });
 
 it('reports the model of a resource that lists $fillable as an error', function (): void {

@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Database\Factories\NoerdSettingsFactory;
 use Noerd\Exceptions\DeletionBlockedException;
 use Noerd\Models\NoerdSettings;
@@ -41,17 +39,6 @@ class ZzNoerdModelCasting extends ZzNoerdModelThing
         return ['custom_attributes' => 'collection'];
     }
 }
-
-beforeEach(function (): void {
-    Schema::create('zz_noerd_model_things', function (Blueprint $table): void {
-        $table->id();
-        $table->unsignedBigInteger('tenant_id');
-        $table->json('custom_attributes')->nullable();
-        $table->timestamps();
-    });
-});
-
-afterEach(fn() => Schema::dropIfExists('zz_noerd_model_things'));
 
 it('belongs to the tenant of the context', function (): void {
     $own = NoerdTenant::factory()->create();

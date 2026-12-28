@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Noerd\Tests\Support;
 
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Helpers\StaticConfigHelper;
 use Noerd\Resources\Definition\ResourceDirectory;
 use Noerd\Tests\Support\ScreenOnly\Resources\ZzScreenItemResource;
@@ -19,19 +17,6 @@ trait UsesScreenItems
 {
     protected function setUpUsesScreenItems(): void
     {
-        Schema::create('zz_screen_items', function (Blueprint $table): void {
-            $table->id();
-            $table->foreignId('tenant_id');
-            $table->foreignId('zz_parent_id')->nullable();
-            $table->string('title');
-            $table->string('status')->nullable();
-            $table->integer('amount')->default(0);
-            $table->integer('sort')->nullable();
-            $table->date('due_on')->nullable();
-            $table->timestamps();
-        });
-        $this->reopenTransaction();
-
         app(ResourceDirectory::class)->addNamespace('Noerd\\Tests\\Support\\ScreenOnly\\Resources');
     }
 
@@ -39,7 +24,6 @@ trait UsesScreenItems
     {
         ZzScreenItemResource::$operations = ['list', 'get', 'create', 'update'];
         ZzScreenItemResource::$defaults = [];
-        Schema::dropIfExists('zz_screen_items');
         File::deleteDirectory(appConfigsPath('zzscreen'));
         app(ResourceDirectory::class)->forget();
         StaticConfigHelper::flushRuntimeCaches();

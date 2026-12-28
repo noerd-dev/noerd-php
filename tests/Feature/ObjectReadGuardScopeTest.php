@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Noerd\Helpers\AccessHelper;
 use Noerd\Models\NoerdUser;
 use Noerd\Tests\TestCase;
@@ -31,21 +29,11 @@ class ZzUnguardedRecord extends Model
 }
 
 beforeEach(function (): void {
-    Schema::create('zz_guarded_records', function (Blueprint $table): void {
-        $table->id();
-        $table->string('name')->nullable();
-        $table->integer('amount')->default(0);
-        $table->timestamps();
-    });
-    $this->reopenTransaction();
-
     $this->actingAs(NoerdUser::factory()->adminUser()->create());
 
     ZzGuardedRecord::create(['name' => 'Zz One', 'amount' => 10]);
     ZzGuardedRecord::create(['name' => 'Zz Two', 'amount' => 32]);
 });
-
-afterEach(fn() => Schema::dropIfExists('zz_guarded_records'));
 
 it('leaves every query untouched while reading is allowed', function (): void {
     expect(ZzGuardedRecord::query()->count())->toBe(2)

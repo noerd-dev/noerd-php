@@ -62,6 +62,11 @@ and are NOT repeated here. Read that guideline first; it applies to code in this
   `:memory:` (`NOERD_TESTBENCH_DB`, see `phpunit.xml`); `Noerd\Testing\TestCase` (extended by the
   suite's `Noerd\Tests\TestCase`) links the package into the testbench skeleton and publishes its
   `app-configs`, mirroring `noerd:install`.
+- **Tables of made-up models** (`zz_…`) belong into `tests/database/migrations/`, never into a
+  `Schema::create()` of a test: MySQL ends the transaction of `RefreshDatabase` there, and the next
+  test rebuilds the whole database.
+- **On MySQL**, as in CI: `NOERD_TESTBENCH_DB=mysql DB_HOST=… DB_DATABASE=testbench vendor/bin/pest --parallel`;
+  every process gets a database of its own (`testbench_test_1`, …).
 - **Host run:** inside a host project `php artisan test --compact app-modules/noerd/tests/...`.
   The host's `tests/Pest.php` is loaded instead of ours, therefore **every test file binds the test
   case itself** with `uses(Noerd\Tests\TestCase::class);` — never move that into `tests/Pest.php`.
